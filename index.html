@@ -8,63 +8,143 @@
 </head>
 <body class="bg-zinc-950 text-white font-sans scroll-smooth">
 
-  <!-- 1. NAVBAR -->
-  <nav class="flex items-center justify-between px-6 md:px-16 py-5 border-b border-zinc-800 sticky top-0 bg-zinc-950/90 backdrop-blur">
-    <h1 class="text-2xl font-extrabold tracking-wide">
+  <!-- 1. NAVBAR (Mobile Single-Line Button Fixed) -->
+  <nav class="flex items-center justify-between px-5 md:px-16 py-4 border-b border-zinc-800 sticky top-0 z-40 bg-zinc-950/90 backdrop-blur">
+    <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">
       N SQUARE <span class="text-emerald-400">FITNESS</span>
     </h1>
     <div class="hidden md:flex gap-8 text-sm text-zinc-300">
       <a href="#features" class="hover:text-emerald-400">Why Us</a>
+      <a href="#bmi" class="hover:text-emerald-400">BMI Check</a>
       <a href="#plans" class="hover:text-emerald-400">Membership</a>
       <a href="#trial" class="hover:text-emerald-400">Free Trial</a>
     </div>
-    <a href="#trial" class="bg-emerald-400 text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-emerald-300">
+    <a href="#trial" class="whitespace-nowrap bg-emerald-400 text-black font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full hover:bg-emerald-300 transition">
       Book Free Trial
     </a>
   </nav>
 
-  <!-- 2. HERO SECTION -->
-  <section class="px-6 md:px-16 py-20 md:py-28 text-center max-w-4xl mx-auto">
-    <span class="text-xs uppercase tracking-widest bg-zinc-900 border border-zinc-700 text-emerald-400 px-4 py-1.5 rounded-full">
-      Open 5 AM – 11 PM • AC Floor
-    </span>
-    <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
-      Transform Your Body.<br />
-      <span class="text-emerald-400">Zero Excuses.</span>
-    </h2>
-    <p class="text-zinc-400 mt-5 text-base md:text-lg max-w-2xl mx-auto">
-      Imported strength machines, certified personal trainers, and customized fat-loss & muscle-gain plans under one roof.
-    </p>
-    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-      <a href="#trial" class="bg-emerald-400 text-black font-bold px-8 py-3.5 rounded-xl hover:bg-emerald-300">
-        Claim 3-Day Free Pass
-      </a>
-      <a href="#plans" class="border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:border-emerald-400">
-        View Pricing
-      </a>
-    </div>
-  </section>
+  <!-- 2. HERO SECTION WITH REAL GYM BACKGROUND -->
+  <section class="relative overflow-hidden border-b border-zinc-900">
+    <img
+      src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80"
+      alt="N Square Fitness Gym Floor"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover opacity-25"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/80 to-zinc-950"></div>
 
-  <!-- 3. FEATURES SECTION -->
-  <section id="features" class="px-6 md:px-16 py-16 bg-zinc-900/50">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl">
-        <h3 class="text-xl font-bold text-emerald-400">Pro Equipment</h3>
-        <p class="text-zinc-400 mt-2 text-sm">Heavy-duty squat racks, dumbbells up to 60 kg, and dedicated cardio zone.</p>
-      </div>
-      <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl">
-        <h3 class="text-xl font-bold text-emerald-400">Personal Coaching</h3>
-        <p class="text-zinc-400 mt-2 text-sm">Weekly body-composition checkups and practical Indian diet charts.</p>
-      </div>
-      <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl">
-        <h3 class="text-xl font-bold text-emerald-400">Steam & Locker</h3>
-        <p class="text-zinc-400 mt-2 text-sm">Clean shower rooms, biometric entry, and dedicated free parking.</p>
+    <div class="relative px-6 md:px-16 py-20 md:py-28 text-center max-w-4xl mx-auto">
+      <span class="text-xs uppercase tracking-widest bg-zinc-900/90 border border-zinc-700 text-emerald-400 px-4 py-1.5 rounded-full">
+        Open 5 AM – 11 PM • AC Floor
+      </span>
+      <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
+        Transform Your Body.<br />
+        <span class="text-emerald-400">Zero Excuses.</span>
+      </h2>
+      <p class="text-zinc-300 mt-5 text-base md:text-lg max-w-2xl mx-auto">
+        Imported strength machines, certified personal trainers, and customized fat-loss & muscle-gain plans under one roof.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#trial" class="bg-emerald-400 text-black font-bold px-8 py-3.5 rounded-xl hover:bg-emerald-300 transition">
+          Claim 3-Day Free Pass
+        </a>
+        <a href="#bmi" class="bg-zinc-900/80 border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:border-emerald-400 transition">
+          Check Free BMI Score
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 4. MEMBERSHIP PLANS -->
-  <section id="plans" class="px-6 md:px-16 py-20 max-w-5xl mx-auto">
+  <!-- 3. FEATURES SECTION WITH HIGH-RES IMAGES -->
+  <section id="features" class="px-6 md:px-16 py-16 bg-zinc-900/40">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-center mb-10">Why Train With Us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+            alt="Pro Gym Equipment"
+            onerror="this.style.display='none'"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-emerald-400">Pro Equipment</h3>
+            <p class="text-zinc-400 mt-2 text-sm">Heavy-duty squat racks, dumbbells up to 60 kg, and dedicated cardio zone.</p>
+          </div>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+            alt="Personal Coaching"
+            onerror="this.style.display='none'"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-emerald-400">Personal Coaching</h3>
+            <p class="text-zinc-400 mt-2 text-sm">Weekly body-composition checkups and practical Indian diet charts.</p>
+          </div>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80"
+            alt="Modern Gym Floor"
+            onerror="this.style.display='none'"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-emerald-400">Steam & Locker</h3>
+            <p class="text-zinc-400 mt-2 text-sm">Clean shower rooms, biometric entry, and dedicated free parking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE BMI CALCULATOR -->
+  <section id="bmi" class="px-6 md:px-16 py-16 max-w-4xl mx-auto">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-10">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Free Fitness Tool</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold mt-2">Check Your BMI & Goal</h2>
+        <p class="text-zinc-400 text-sm mt-2">Apni height aur weight daalo — dekho kaunsa plan aapke liye best hai.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1.5">Height (in cm)</label>
+          <input id="heightInput" type="number" placeholder="e.g. 172"
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1.5">Weight (in kg)</label>
+          <input id="weightInput" type="number" placeholder="e.g. 74"
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none" />
+        </div>
+        <button onclick="calculateBMI()"
+          class="w-full bg-emerald-400 text-black font-bold py-3 rounded-xl hover:bg-emerald-300 transition">
+          Calculate BMI
+        </button>
+      </div>
+
+      <!-- BMI Result Box -->
+      <div id="bmiResult" class="hidden mt-6 p-5 rounded-xl bg-zinc-950 border border-emerald-400/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="text-sm text-zinc-400">Your BMI Score: <span id="bmiScore" class="text-white font-extrabold text-lg"></span> (<span id="bmiCategory" class="text-emerald-400 font-semibold"></span>)</p>
+          <p id="bmiAdvice" class="text-xs text-zinc-300 mt-1"></p>
+        </div>
+        <button onclick="applyRecommendedGoal()"
+          class="whitespace-nowrap bg-zinc-800 hover:bg-emerald-400 hover:text-black text-emerald-400 text-xs font-bold px-4 py-2.5 rounded-lg transition">
+          Book Trial For This Goal →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MEMBERSHIP PLANS -->
+  <section id="plans" class="px-6 md:px-16 py-16 max-w-5xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-extrabold text-center">Simple Membership Plans</h2>
     <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="p-7 bg-zinc-900 border border-zinc-800 rounded-2xl">
@@ -91,13 +171,13 @@
         <ul class="mt-5 space-y-2 text-sm text-zinc-300">
           <li>• Dedicated 1-on-1 Coach</li>
           <li>• Daily Form & Macro Tracking</li>
-          <li>• Guaranteed Accountability</li>
+          <li>• Structured Accountability</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 5. WHATSAPP LEAD CAPTURE FORM -->
+  <!-- 6. WHATSAPP LEAD CAPTURE FORM -->
   <section id="trial" class="px-6 md:px-16 py-16 bg-zinc-900/60">
     <div class="max-w-lg mx-auto bg-zinc-900 border border-zinc-800 p-8 rounded-2xl">
       <h2 class="text-2xl font-extrabold text-center">Book Your 3-Day Free Trial</h2>
@@ -112,7 +192,7 @@
           <option value="General Fitness">Goal: General Fitness</option>
         </select>
         <button type="submit"
-          class="w-full bg-emerald-400 text-black font-bold py-3.5 rounded-xl hover:bg-emerald-300">
+          class="w-full bg-emerald-400 text-black font-bold py-3.5 rounded-xl hover:bg-emerald-300 transition">
           Get Free Pass on WhatsApp →
         </button>
       </form>
@@ -124,17 +204,145 @@
     © 2026 N Square Fitness. Demo Built by Shahbaz.
   </footer>
 
-  <!-- JAVASCRIPT: FORM TO WHATSAPP AUTOMATION -->
+  <!-- 7. FLOATING AI COACH CHAT WIDGET FOUNDATION -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Chat Window -->
+    <div id="aiChatBox" class="hidden mb-3 w-80 sm:w-96 bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> N Square AI Coach
+          </p>
+          <p class="text-[11px] text-zinc-400">24/7 Instant Gym Assistant</p>
+        </div>
+        <button onclick="toggleChat()" class="text-zinc-400 hover:text-white text-lg leading-none">✕</button>
+      </div>
+
+      <div id="chatMessages" class="p-4 h-60 overflow-y-auto space-y-3 text-xs">
+        <div class="bg-zinc-800 text-zinc-200 p-3 rounded-xl rounded-tl-none">
+          Namaste! Main N Square Fitness ka AI Assistant hoon. Timings, fees ya free trial ke baare mein kuch bhi poochiye!
+        </div>
+      </div>
+
+      <!-- Quick Questions -->
+      <div class="px-3 pb-2 flex gap-1.5 overflow-x-auto">
+        <button onclick="quickAsk('Gym timings kya hain?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Timings?</button>
+        <button onclick="quickAsk('Monthly fees kitni hai?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Fees & Plans?</button>
+        <button onclick="quickAsk('Free trial kaise milega?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Free Trial?</button>
+      </div>
+
+      <form id="chatForm" class="p-3 border-t border-zinc-800 flex gap-2">
+        <input id="chatInput" type="text" placeholder="Apna sawal likhein..."
+          class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs outline-none focus:border-emerald-400" />
+        <button type="submit" class="bg-emerald-400 text-black font-bold text-xs px-3.5 py-2 rounded-xl hover:bg-emerald-300">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button onclick="toggleChat()"
+      class="ml-auto flex items-center gap-2 bg-emerald-400 text-black font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg hover:bg-emerald-300 transition">
+      <span>💬</span> Ask AI Coach
+    </button>
+  </div>
+
+  <!-- JAVASCRIPT: WHATSAPP + BMI + AI WIDGET -->
   <script>
+    // APNA WHATSAPP NUMBER YAHAN DAALO (91 + 10-digit number)
+    const gymPhone = "917781897778";
+    let recommendedGoal = "Fat Loss";
+
+    // 1. WhatsApp Lead Form
     document.getElementById("leadForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("userName").value.trim();
       const goal = document.getElementById("userGoal").value;
-
-      const gymPhone = "917781897778"; // 91 + 10-digit WhatsApp number
       const message = `Hi N Square Fitness! Mera naam ${name} hai. Mujhe 3-Day Free Trial book karna hai. Mera goal: ${goal}.`;
-      const waLink = `https://wa.me/${gymPhone}?text=${encodeURIComponent(message)}`;
-      window.open(waLink, "_blank");
+      window.open(`https://wa.me/${gymPhone}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    // 2. BMI Calculator Logic
+    function calculateBMI() {
+      const h = parseFloat(document.getElementById("heightInput").value);
+      const w = parseFloat(document.getElementById("weightInput").value);
+      if (!h || !w || h <= 0 || w <= 0) {
+        alert("Please sahi height (cm) aur weight (kg) daalein.");
+        return;
+      }
+      const heightM = h / 100;
+      const bmi = (w / (heightM * heightM)).toFixed(1);
+      let category = "";
+      let advice = "";
+
+      if (bmi < 18.5) {
+        category = "Underweight";
+        recommendedGoal = "Muscle Gain";
+        advice = "Recommended: Strength Training + High-Protein Muscle Gain Plan.";
+      } else if (bmi < 25) {
+        category = "Healthy Fit";
+        recommendedGoal = "General Fitness";
+        advice = "Recommended: Strength + Stamina Maintenance Plan.";
+      } else {
+        category = "Overweight";
+        recommendedGoal = "Fat Loss";
+        advice = "Recommended: HIIT Cardio + Calorie-Deficit Fat Loss Plan.";
+      }
+
+      document.getElementById("bmiScore").textContent = bmi;
+      document.getElementById("bmiCategory").textContent = category;
+      document.getElementById("bmiAdvice").textContent = advice;
+      document.getElementById("bmiResult").classList.remove("hidden");
+    }
+
+    function applyRecommendedGoal() {
+      document.getElementById("userGoal").value = recommendedGoal;
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // 3. AI Chat Widget Logic (Week 2 mein real Gemini API se connect hoga)
+    function toggleChat() {
+      document.getElementById("aiChatBox").classList.toggle("hidden");
+    }
+
+    function addMessage(text, isUser) {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "bg-emerald-400 text-black font-medium p-3 rounded-xl rounded-tr-none ml-8"
+        : "bg-zinc-800 text-zinc-200 p-3 rounded-xl rounded-tl-none mr-6";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("time") || text.includes("timing") || text.includes("kab")) {
+        return "N Square Fitness subah 5:00 AM se raat 11:00 PM tak khula rehta hai (Sunday half-day).";
+      }
+      if (text.includes("fee") || text.includes("price") || text.includes("plan") || text.includes("kitna")) {
+        return "Starter plan ₹1,499/month se shuru hai, 3-month transformation pack ₹3,999 aur Personal Training ₹6,999/month hai.";
+      }
+      if (text.includes("trial") || text.includes("free") || text.includes("join")) {
+        return "Aapko 3-Day Free Trial bilkul free milega! Page par 'Book Free Trial' form bhariye aur instant WhatsApp pass paiye.";
+      }
+      return "Aapke sawal ke liye thank you! Exact guidance ke liye neeche Free Trial form bhar dein — hamare head trainer WhatsApp par connect karenge.";
+    }
+
+    function quickAsk(question) {
+      addMessage(question, true);
+      setTimeout(() => addMessage(getBotReply(question), false), 350);
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      addMessage(q, true);
+      input.value = "";
+      setTimeout(() => addMessage(getBotReply(q), false), 350);
     });
   </script>
 
