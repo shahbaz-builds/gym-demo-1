@@ -1,350 +1,739 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N Square Fitness | Premium Gym</title>
+  <title>N Square Fitness Studio | Strength, Conditioning & AI Coaching</title>
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Material 3 Expressive Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            m3Bg: '#F8F9FA',
+            m3Ink: '#1F1F1F',
+            m3Sub: '#5F6368',
+            m3Blue: '#1A73E8',
+            m3BlueSoft: '#E8F0FE',
+            m3Mint: '#137333',
+            m3MintSoft: '#E6F4EA',
+            m3MintBright: '#A8DAB5',
+            m3AmberSoft: '#FEF7E0',
+            m3AmberText: '#B06000',
+            m3Lavender: '#F3E8FD',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F8F9FA;
+      color: #1F1F1F;
+      overflow-x: hidden;
+    }
+
+    /* Material 3 Tactile Surfaces */
+    .m3-card {
+      border-radius: 28px;
+      transition: transform 0.32s var(--m3-ease), box-shadow 0.32s var(--m3-ease);
+    }
+    .m3-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -16px rgba(31, 31, 31, 0.14);
+    }
+
+    /* Expressive Pill Button Physics */
+    .m3-btn {
+      transition: transform 0.2s var(--m3-ease), background-color 0.2s ease, box-shadow 0.25s var(--m3-ease), border-radius 0.25s var(--m3-ease);
+    }
+    .m3-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Google Gemini-Style Sparkle Gradient Ring */
+    .gemini-fab {
+      background: linear-gradient(135deg, #1A73E8 0%, #4285F4 45%, #137333 100%);
+      box-shadow: 0 10px 28px -6px rgba(26, 115, 232, 0.5);
+    }
+    .gemini-fab:hover {
+      box-shadow: 0 14px 34px -4px rgba(26, 115, 232, 0.65);
+      transform: translateY(-2px);
+    }
+
+    /* Smooth Material Drawer Animation */
+    #gymAiBox {
+      transform-origin: bottom right;
+      transition: opacity 0.26s var(--m3-ease), transform 0.32s var(--m3-ease), visibility 0.26s;
+    }
+    #gymAiBox.chat-closed {
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #gymAiBox.chat-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--m3-ease), transform 0.6s var(--m3-ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="bg-zinc-950 text-white font-sans scroll-smooth">
+<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-blue-100 selection:text-m3Blue">
 
-  <!-- 1. NAVBAR (Mobile Single-Line Button Fixed) -->
-  <nav class="flex items-center justify-between px-5 md:px-16 py-4 border-b border-zinc-800 sticky top-0 z-40 bg-zinc-950/90 backdrop-blur">
-    <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">
-      N SQUARE <span class="text-emerald-400">FITNESS</span>
-    </h1>
-    <div class="hidden md:flex gap-8 text-sm text-zinc-300">
-      <a href="#features" class="hover:text-emerald-400">Why Us</a>
-      <a href="#bmi" class="hover:text-emerald-400">BMI Check</a>
-      <a href="#plans" class="hover:text-emerald-400">Membership</a>
-      <a href="#trial" class="hover:text-emerald-400">Free Trial</a>
-    </div>
-    <a href="#trial" class="whitespace-nowrap bg-emerald-400 text-black font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full hover:bg-emerald-300 transition">
-      Book Free Trial
-    </a>
-  </nav>
+  <!-- 1. FLOATING GOOGLE MATERIAL 3 PILL NAVBAR -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6 pt-1">
+    <nav class="max-w-6xl mx-auto bg-white/90 backdrop-blur-xl border border-black/[0.07] rounded-full px-4 sm:px-6 h-16 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-m3Ink text-m3MintBright flex items-center justify-center font-display font-extrabold text-sm tracking-tight">
+          N²
+        </span>
+        <div class="leading-tight">
+          <p class="font-display font-bold text-base sm:text-lg text-m3Ink tracking-tight">N Square Fitness</p>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-m3Sub">Strength & AI Studio</p>
+        </div>
+      </a>
 
-  <!-- 2. HERO SECTION WITH REAL GYM BACKGROUND -->
-  <section class="relative overflow-hidden border-b border-zinc-900">
-    <img
-      src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80"
-      alt="N Square Fitness Gym Floor"
-      onerror="this.style.display='none'"
-      class="absolute inset-0 w-full h-full object-cover opacity-25"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/80 to-zinc-950"></div>
+      <div class="hidden md:flex items-center gap-2 text-sm font-medium text-m3Sub">
+        <a href="#zones" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">Zones</a>
+        <a href="#calculator" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">BMI & Protein</a>
+        <a href="#plans" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">Memberships</a>
+      </div>
 
-    <div class="relative px-6 md:px-16 py-20 md:py-28 text-center max-w-4xl mx-auto">
-      <span class="text-xs uppercase tracking-widest bg-zinc-900/90 border border-zinc-700 text-emerald-400 px-4 py-1.5 rounded-full">
-        Open 5 AM – 11 PM • AC Floor
-      </span>
-      <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
-        Transform Your Body.<br />
-        <span class="text-emerald-400">Zero Excuses.</span>
-      </h2>
-      <p class="text-zinc-300 mt-5 text-base md:text-lg max-w-2xl mx-auto">
-        Imported strength machines, certified personal trainers, and customized fat-loss & muscle-gain plans under one roof.
-      </p>
-      <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-        <a href="#trial" class="bg-emerald-400 text-black font-bold px-8 py-3.5 rounded-xl hover:bg-emerald-300 transition">
-          Claim 3-Day Free Pass
-        </a>
-        <a href="#bmi" class="bg-zinc-900/80 border border-zinc-700 text-white font-semibold px-8 py-3.5 rounded-xl hover:border-emerald-400 transition">
-          Check Free BMI Score
-        </a>
+      <a href="#trial" class="m3-btn whitespace-nowrap bg-m3Ink hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full">
+        Free 3-Day Pass
+      </a>
+    </nav>
+  </header>
+
+  <!-- 2. MATERIAL 3 EXPRESSIVE BENTO HERO -->
+  <section class="px-4 sm:px-6 md:px-10 pt-8 pb-12 md:pt-12 md:pb-16 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Main Expressive White Hero Card -->
+      <div class="lg:col-span-7 bg-white border border-black/[0.06] m3-card p-7 sm:p-10 md:p-12 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-m3Mint animate-pulse"></span>
+            Open 5:00 AM – 11:00 PM &nbsp;•&nbsp; Full AC Floor
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-[3.75rem] text-m3Ink mt-6 leading-[1.04] tracking-[-0.03em]">
+            Train smarter.<br />
+            Build real <span class="text-m3Blue">strength.</span>
+          </h1>
+
+          <p class="text-m3Sub mt-5 text-base sm:text-[17px] leading-relaxed max-w-xl">
+            Imported biomechanics machines, dedicated fat-loss & muscle-gain coaching, Indian diet tracking, and a 24/7 AI Fitness Coach — built to keep you consistent.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#trial" class="m3-btn text-center bg-m3Blue hover:bg-blue-700 text-white font-semibold px-7 py-4 rounded-full text-sm sm:text-base shadow-sm">
+              Claim 3-Day Free Pass →
+            </a>
+            <a href="#calculator" class="m3-btn text-center bg-m3BlueSoft hover:bg-blue-100 text-m3Blue font-semibold px-7 py-4 rounded-full text-sm sm:text-base">
+              Check BMI & Protein
+            </a>
+          </div>
+        </div>
+
+        <!-- Material Tonal Metric Chips -->
+        <div class="mt-9 pt-7 border-t border-black/[0.07] grid grid-cols-3 gap-3">
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Ink">60 kg</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5">Pro Dumbbell Rack</p>
+          </div>
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Mint">4.9★</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5">Member Rating</p>
+          </div>
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Blue">₹1,499</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5">Starts / Month</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stacked Expressive Visual Bento -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="relative flex-1 min-h-[280px] rounded-[28px] overflow-hidden bg-m3Ink shadow-sm group">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
+            alt="Modern Strength Training Gym Floor"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
+            <div class="text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur px-3 py-1 rounded-full">Main Floor</span>
+              <p class="font-display font-bold text-2xl mt-2 leading-tight">Pro Strength & Turf Zone</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Graphite Material Anchor Pill Card -->
+        <div class="bg-m3Ink text-white m3-card p-6 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-m3MintBright">Zero-Risk Trial</p>
+            <p class="font-display font-bold text-xl mt-1">Try 3 full days before joining</p>
+            <p class="text-xs text-neutral-400 mt-1">Includes free InBody checkup & trainer walkthrough.</p>
+          </div>
+          <a href="#trial" class="m3-btn shrink-0 w-12 h-12 rounded-full bg-m3MintBright text-m3Ink flex items-center justify-center font-bold text-lg hover:bg-white">
+            →
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. FEATURES SECTION WITH HIGH-RES IMAGES -->
-  <section id="features" class="px-6 md:px-16 py-16 bg-zinc-900/40">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-center mb-10">Why Train With Us</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
-            alt="Pro Gym Equipment"
-            onerror="this.style.display='none'"
-            class="w-full h-44 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-emerald-400">Pro Equipment</h3>
-            <p class="text-zinc-400 mt-2 text-sm">Heavy-duty squat racks, dumbbells up to 60 kg, and dedicated cardio zone.</p>
+  <!-- 3. TRAINING ZONES (MATERIAL 3 TONAL COLOR CONTAINERS) -->
+  <section id="zones" class="px-4 sm:px-6 md:px-10 py-10 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-m3Blue">Inside N Square</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-1 tracking-tight">Built for every training style.</h2>
+      </div>
+      <p class="text-sm text-m3Sub max-w-md">Zero crowded corners — separate zones for heavy lifting, fat-burning cardio, and guided personal training.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      <!-- Card 1: Tonal Blue -->
+      <div class="md:col-span-5 bg-m3BlueSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Blue text-xs font-bold px-3.5 py-1 rounded-full">01 • Strength</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Olympic Racks & Imported Machines</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">Power cages, calibrated plates, cable crossovers, and dumbbells up to 60 kg — maintained spotless daily.</p>
+        </div>
+        <div class="mt-6 rounded-2xl overflow-hidden h-40">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Weight Training Equipment" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <!-- Card 2: Tonal Mint -->
+      <div class="md:col-span-4 bg-m3MintSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Mint text-xs font-bold px-3.5 py-1 rounded-full">02 • Coaching</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Practical Indian Diet & Coaching</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">No unrealistic boiled-food charts. Get weekly body checkups and ghar-ka-khana veg/non-veg protein plans.</p>
+        </div>
+        <div class="mt-6 bg-white/80 rounded-2xl p-4">
+          <p class="text-xs font-bold text-m3Mint">Included in Quarterly & PT</p>
+          <p class="text-xs text-m3Sub mt-1">Monthly InBody muscle/fat scan + progressive workout sheet.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Tonal Warm Amber -->
+      <div class="md:col-span-3 bg-m3AmberSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3AmberText text-xs font-bold px-3.5 py-1 rounded-full">03 • Comfort</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Cardio, Steam & Lockers</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">Dedicated treadmill & spin zone, biometric entry, clean shower rooms, and free two-wheeler/car parking.</p>
+        </div>
+        <p class="mt-6 text-xs font-bold text-m3AmberText">Dedicated Ladies-Friendly Morning & Afternoon Batches</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE GOOGLE-FIT STYLE BMI & PROTEIN CALCULATOR -->
+  <section id="calculator" class="px-4 sm:px-6 md:px-10 py-12 max-w-6xl mx-auto reveal">
+    <div class="bg-white border border-black/[0.06] rounded-[34px] p-6 sm:p-10 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Inputs -->
+        <div class="lg:col-span-6">
+          <span class="inline-block bg-m3Lavender text-purple-800 text-xs font-bold px-3.5 py-1 rounded-full">Interactive Fitness Check</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-3 tracking-tight">Instant BMI & Daily Protein Estimator</h2>
+          <p class="text-sm text-m3Sub mt-2">Apni height aur weight daalo — 2 second mein apna BMI score, daily protein target aur best workout goal jaano.</p>
+
+          <div class="mt-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-m3Ink mb-1.5">Height (cm)</label>
+                <input id="bmiHeight" type="number" value="172" min="120" max="230"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-base font-bold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-m3Ink mb-1.5">Weight (kg)</label>
+                <input id="bmiWeight" type="number" value="72" min="30" max="180"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-base font-bold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-m3Ink mb-1.5">Primary Goal</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setCalcGoal('Fat Loss', this)" class="calc-goal-btn m3-btn bg-m3Ink text-white text-xs font-bold py-3 rounded-full">Fat Loss</button>
+                <button type="button" onclick="setCalcGoal('Muscle Gain', this)" class="calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full">Muscle Gain</button>
+                <button type="button" onclick="setCalcGoal('General Fitness', this)" class="calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full">Stay Fit</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="calculateMetrics()"
+              class="m3-btn w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-full text-sm">
+              Calculate My Fitness Plan
+            </button>
           </div>
         </div>
 
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
-            alt="Personal Coaching"
-            onerror="this.style.display='none'"
-            class="w-full h-44 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-emerald-400">Personal Coaching</h3>
-            <p class="text-zinc-400 mt-2 text-sm">Weekly body-composition checkups and practical Indian diet charts.</p>
+        <!-- Right Dynamic Google-Fit Result Dashboard -->
+        <div class="lg:col-span-6 bg-m3Bg rounded-[28px] p-6 sm:p-8 border border-black/[0.05]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-m3Sub">Your BMI Score</p>
+              <p id="bmiScoreText" class="font-display text-5xl font-extrabold text-m3Ink mt-1">24.3</p>
+            </div>
+            <span id="bmiStatusBadge" class="bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-2 rounded-full">Healthy Range</span>
           </div>
-        </div>
 
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80"
-            alt="Modern Gym Floor"
-            onerror="this.style.display='none'"
-            class="w-full h-44 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-emerald-400">Steam & Locker</h3>
-            <p class="text-zinc-400 mt-2 text-sm">Clean shower rooms, biometric entry, and dedicated free parking.</p>
+          <!-- Visual BMI Bar -->
+          <div class="mt-5">
+            <div class="h-3 rounded-full bg-gradient-to-r from-sky-400 via-emerald-500 via-amber-400 to-rose-500 relative overflow-hidden"></div>
+            <div class="relative h-4 mt-1">
+              <span id="bmiMarker" class="absolute top-0 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-m3Ink border-2 border-white shadow transition-all duration-500" style="left: 48%;"></span>
+            </div>
+            <div class="flex justify-between text-[10px] font-semibold text-m3Sub">
+              <span>Underweight</span>
+              <span>Healthy</span>
+              <span>Overweight</span>
+              <span>Obese</span>
+            </div>
           </div>
+
+          <!-- Daily Protein & Calories Tonal Chips -->
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <p class="text-[11px] font-semibold text-m3Sub">Daily Protein Target</p>
+              <p id="proteinText" class="font-display text-2xl font-bold text-m3Blue mt-1">115 g / day</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <p class="text-[11px] font-semibold text-m3Sub">Est. Daily Calories</p>
+              <p id="calorieText" class="font-display text-2xl font-bold text-m3Mint mt-1">1,950 kcal</p>
+            </div>
+          </div>
+
+          <p id="bmiAdvice" class="text-xs sm:text-sm text-m3Sub mt-4 leading-relaxed">
+            Recommended: Combine 45 mins of resistance training with 15 mins incline walk + high-protein Indian meals for lean recomposition.
+          </p>
+
+          <button type="button" onclick="applyGoalToTrial()"
+            class="m3-btn mt-5 w-full bg-m3Ink hover:bg-neutral-800 text-white font-semibold py-3.5 rounded-full text-xs sm:text-sm">
+            Start Free 3-Day Trial With This Goal →
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE BMI CALCULATOR -->
-  <section id="bmi" class="px-6 md:px-16 py-16 max-w-4xl mx-auto">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-10">
-      <div class="text-center max-w-xl mx-auto">
-        <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Free Fitness Tool</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold mt-2">Check Your BMI & Goal</h2>
-        <p class="text-zinc-400 text-sm mt-2">Apni height aur weight daalo — dekho kaunsa plan aapke liye best hai.</p>
-      </div>
+  <!-- 5. TRANSPARENT MEMBERSHIP PLANS (MATERIAL 3 EXPRESSIVE CARDS) -->
+  <section id="plans" class="px-4 sm:px-6 md:px-10 py-12 max-w-6xl mx-auto reveal">
+    <div class="text-center max-w-xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-widest text-m3Blue">Zero Hidden Fees</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl text-m3Ink mt-1.5 tracking-tight">Simple Membership Plans</h2>
+      <p class="text-sm text-m3Sub mt-2">No forced registration charges. Pause membership anytime when travelling.</p>
+    </div>
 
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- Starter Plan -->
+      <div class="bg-white border border-black/[0.07] m3-card m3-card-hover p-8 flex flex-col justify-between">
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Height (in cm)</label>
-          <input id="heightInput" type="number" placeholder="e.g. 172"
-            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none" />
+          <span class="inline-block bg-m3Bg text-m3Sub text-xs font-bold px-3.5 py-1 rounded-full">Monthly Flex</span>
+          <h3 class="font-display text-2xl font-bold text-m3Ink mt-4">Starter Access</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="font-display text-4xl font-extrabold text-m3Ink">₹1,499</span>
+            <span class="text-xs font-medium text-m3Sub">/ month</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-m3Sub">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> Full Strength & Cardio Floor</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> General Floor Trainer Guidance</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> Free Locker & Biometric Entry</li>
+          </ul>
         </div>
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Weight (in kg)</label>
-          <input id="weightInput" type="number" placeholder="e.g. 74"
-            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none" />
-        </div>
-        <button onclick="calculateBMI()"
-          class="w-full bg-emerald-400 text-black font-bold py-3 rounded-xl hover:bg-emerald-300 transition">
-          Calculate BMI
+
+        <button type="button" onclick="choosePlan('Starter Access (₹1,499/mo)')"
+          class="m3-btn mt-8 w-full bg-m3Bg hover:bg-m3Ink hover:text-white text-m3Ink font-semibold py-3.5 rounded-full text-sm">
+          Try Free First →
         </button>
       </div>
 
-      <!-- BMI Result Box -->
-      <div id="bmiResult" class="hidden mt-6 p-5 rounded-xl bg-zinc-950 border border-emerald-400/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Most Popular: Deep Graphite Material Focus Card -->
+      <div class="bg-m3Ink text-white m3-card m3-card-hover p-8 flex flex-col justify-between shadow-xl relative">
         <div>
-          <p class="text-sm text-zinc-400">Your BMI Score: <span id="bmiScore" class="text-white font-extrabold text-lg"></span> (<span id="bmiCategory" class="text-emerald-400 font-semibold"></span>)</p>
-          <p id="bmiAdvice" class="text-xs text-zinc-300 mt-1"></p>
+          <span class="inline-block bg-m3MintBright text-m3Ink text-xs font-extrabold px-3.5 py-1 rounded-full">Most Popular • Save ₹500</span>
+          <h3 class="font-display text-2xl font-bold text-white mt-4">90-Day Transformation</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="font-display text-4xl font-extrabold text-white">₹3,999</span>
+            <span class="text-xs font-medium text-neutral-400">/ 3 months</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-neutral-200">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Everything in Starter Access</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Custom Indian Diet & Workout Chart</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Monthly InBody Muscle/Fat Scan</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Free 15-Day Membership Pause</li>
+          </ul>
         </div>
-        <button onclick="applyRecommendedGoal()"
-          class="whitespace-nowrap bg-zinc-800 hover:bg-emerald-400 hover:text-black text-emerald-400 text-xs font-bold px-4 py-2.5 rounded-lg transition">
-          Book Trial For This Goal →
+
+        <button type="button" onclick="choosePlan('90-Day Transformation (₹3,999/3mo)')"
+          class="m3-btn mt-8 w-full bg-m3MintBright hover:bg-white text-m3Ink font-bold py-3.5 rounded-full text-sm">
+          Claim Free 3-Day Trial →
+        </button>
+      </div>
+
+      <!-- Personal Training Plan -->
+      <div class="bg-m3BlueSoft border border-blue-200/60 m3-card m3-card-hover p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Blue text-xs font-bold px-3.5 py-1 rounded-full">Fastest Results</span>
+          <h3 class="font-display text-2xl font-bold text-m3Ink mt-4">1-on-1 Personal Coaching</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="font-display text-4xl font-extrabold text-m3Ink">₹6,999</span>
+            <span class="text-xs font-medium text-m3Sub">/ month</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-m3Ink/80">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Dedicated Certified Coach Every Rep</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Daily Form, Macro & Step Tracking</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Injury-Safe Mobility & Rehab Care</li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="choosePlan('1-on-1 Personal Coaching (₹6,999/mo)')"
+          class="m3-btn mt-8 w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-full text-sm">
+          Book Free Trial Session →
         </button>
       </div>
     </div>
   </section>
 
-  <!-- 5. MEMBERSHIP PLANS -->
-  <section id="plans" class="px-6 md:px-16 py-16 max-w-5xl mx-auto">
-    <h2 class="text-3xl md:text-4xl font-extrabold text-center">Simple Membership Plans</h2>
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="p-7 bg-zinc-900 border border-zinc-800 rounded-2xl">
-        <p class="text-zinc-400 text-sm">Starter</p>
-        <h3 class="text-3xl font-black mt-2">₹1,499<span class="text-sm font-normal text-zinc-400"> /month</span></h3>
-        <ul class="mt-5 space-y-2 text-sm text-zinc-300">
-          <li>• Full Gym & Cardio Access</li>
-          <li>• General Trainer Support</li>
-          <li>• Free Locker Access</li>
-        </ul>
+  <!-- 6. 3-DAY FREE TRIAL PASS BOOKING (WHATSAPP + OPTIONAL GOOGLE SHEET) -->
+  <section id="trial" class="px-4 sm:px-6 md:px-10 py-14 max-w-4xl mx-auto reveal">
+    <div class="bg-white border border-black/[0.07] rounded-[36px] p-7 sm:p-11 shadow-sm">
+      <div class="text-center max-w-lg mx-auto">
+        <span class="inline-block bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-1.5 rounded-full">Instant WhatsApp Pass</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-3 tracking-tight">Claim Your 3-Day Free Pass</h2>
+        <p class="text-sm text-m3Sub mt-2">Pick your preferred batch timing and goal — get your digital pass directly on WhatsApp in 10 seconds.</p>
       </div>
-      <div class="p-7 bg-zinc-900 border-2 border-emerald-400 rounded-2xl">
-        <p class="text-emerald-400 text-sm font-bold">MOST POPULAR</p>
-        <h3 class="text-3xl font-black mt-2">₹3,999<span class="text-sm font-normal text-zinc-400"> /3 months</span></h3>
-        <ul class="mt-5 space-y-2 text-sm text-zinc-300">
-          <li>• Everything in Starter</li>
-          <li>• Custom Diet & Workout Plan</li>
-          <li>• Monthly InBody Progress Scan</li>
-        </ul>
-      </div>
-      <div class="p-7 bg-zinc-900 border border-zinc-800 rounded-2xl">
-        <p class="text-zinc-400 text-sm">Personal Training</p>
-        <h3 class="text-3xl font-black mt-2">₹6,999<span class="text-sm font-normal text-zinc-400"> /month</span></h3>
-        <ul class="mt-5 space-y-2 text-sm text-zinc-300">
-          <li>• Dedicated 1-on-1 Coach</li>
-          <li>• Daily Form & Macro Tracking</li>
-          <li>• Structured Accountability</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <!-- 6. WHATSAPP LEAD CAPTURE FORM -->
-  <section id="trial" class="px-6 md:px-16 py-16 bg-zinc-900/60">
-    <div class="max-w-lg mx-auto bg-zinc-900 border border-zinc-800 p-8 rounded-2xl">
-      <h2 class="text-2xl font-extrabold text-center">Book Your 3-Day Free Trial</h2>
-      <p class="text-zinc-400 text-sm text-center mt-2">Details bharo aur seedha WhatsApp par instant pass pao.</p>
-      <form id="leadForm" class="mt-6 space-y-4">
-        <input id="userName" type="text" required placeholder="Your Full Name"
-          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none" />
-        <select id="userGoal"
-          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-400 outline-none">
-          <option value="Fat Loss">Goal: Fat Loss</option>
-          <option value="Muscle Gain">Goal: Muscle Gain</option>
-          <option value="General Fitness">Goal: General Fitness</option>
-        </select>
+      <form id="gymTrialForm" class="mt-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-m3Ink mb-1.5">Your Full Name</label>
+            <input id="userName" type="text" required placeholder="e.g. Aditya Kumar"
+              class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-sm font-medium text-m3Ink placeholder:text-m3Sub/60 focus:bg-white focus:border-m3Blue outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-m3Ink mb-1.5">Fitness Goal</label>
+            <select id="userGoal"
+              class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-sm font-semibold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition">
+              <option value="Fat Loss">Fat Loss & Conditioning</option>
+              <option value="Muscle Gain">Muscle Gain & Strength</option>
+              <option value="General Fitness">General Fitness & Stamina</option>
+              <option value="1-on-1 Personal Coaching">1-on-1 Personal Coaching</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-m3Ink mb-2">Preferred Workout Batch</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectBatch(this, 'Morning (5 AM – 10 AM)')" class="batch-btn m3-btn bg-m3Ink text-white text-xs sm:text-sm font-semibold py-3 rounded-full">Morning (5–10 AM)</button>
+            <button type="button" onclick="selectBatch(this, 'Afternoon (12 PM – 4 PM)')" class="batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full">Afternoon (12–4 PM)</button>
+            <button type="button" onclick="selectBatch(this, 'Evening (5 PM – 11 PM)')" class="batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full">Evening (5–11 PM)</button>
+          </div>
+        </div>
+
+        <input id="selectedPlanInput" type="hidden" value="3-Day Free Trial Pass" />
+
         <button type="submit"
-          class="w-full bg-emerald-400 text-black font-bold py-3.5 rounded-xl hover:bg-emerald-300 transition">
-          Get Free Pass on WhatsApp →
+          class="m3-btn w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-4 rounded-full text-sm sm:text-base shadow-sm">
+          Get Instant 3-Day Pass on WhatsApp →
         </button>
       </form>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="text-center py-8 text-zinc-500 text-sm border-t border-zinc-900">
-    © 2026 N Square Fitness. Demo Built by Shahbaz.
+  <footer class="border-t border-black/[0.07] bg-white text-center py-9 px-5 text-xs text-m3Sub mt-6">
+    <p class="font-display font-bold text-base text-m3Ink">N Square Fitness Studio</p>
+    <p class="mt-1">Open Daily: 5:00 AM – 11:00 PM &nbsp;•&nbsp; Full AC Floor & Free Parking</p>
+    <p class="mt-2.5 text-m3Sub/65">© 2026 Crafted by Grooty Studio.</p>
   </footer>
 
-  <!-- 7. FLOATING AI COACH CHAT WIDGET FOUNDATION -->
-  <div class="fixed bottom-5 right-5 z-50">
-    <!-- Chat Window -->
-    <div id="aiChatBox" class="hidden mb-3 w-80 sm:w-96 bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> N Square AI Coach
-          </p>
-          <p class="text-[11px] text-zinc-400">24/7 Instant Gym Assistant</p>
+  <!-- MOBILE BOTTOM PILL BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-black/[0.07] px-4 py-3 flex gap-2.5">
+    <a href="tel:+917781897778" class="m3-btn flex-1 text-center bg-m3Bg text-m3Ink font-bold text-xs py-3 rounded-full">
+      Call Gym
+    </a>
+    <a href="#trial" class="m3-btn flex-1 text-center bg-m3Blue text-white font-bold text-xs py-3 rounded-full">
+      3-Day Free Pass
+    </a>
+  </div>
+
+  <!-- 7. LIVE GEMINI AI FITNESS COACH WIDGET -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50">
+    <div id="gymAiBox" class="chat-closed mb-3 w-[320px] sm:w-[375px] bg-white border border-black/10 rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.16)] overflow-hidden">
+      <div class="bg-m3Ink text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full gemini-fab text-white flex items-center justify-center text-sm font-bold">✦</span>
+          <div>
+            <p class="font-display text-sm font-bold flex items-center gap-1.5">
+              N Square AI Coach
+              <span class="w-1.5 h-1.5 rounded-full bg-m3MintBright animate-pulse"></span>
+            </p>
+            <p class="text-[11px] text-neutral-400">24/7 Plans, Diet & Trial Desk</p>
+          </div>
         </div>
-        <button onclick="toggleChat()" class="text-zinc-400 hover:text-white text-lg leading-none">✕</button>
+        <button type="button" onclick="toggleGymChat()" class="m3-btn w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <div id="chatMessages" class="p-4 h-60 overflow-y-auto space-y-3 text-xs">
-        <div class="bg-zinc-800 text-zinc-200 p-3 rounded-xl rounded-tl-none">
-          Namaste! Main N Square Fitness ka AI Assistant hoon. Timings, fees ya free trial ke baare mein kuch bhi poochiye!
+      <div id="gymChatMessages" class="p-4 h-64 overflow-y-auto space-y-2.5 text-[12.5px] bg-m3Bg">
+        <div class="bg-white border border-black/[0.06] text-m3Ink px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed shadow-xs">
+          Hey! Main N Square Fitness ka 24/7 AI Coach hoon. Membership fees, timings, fat-loss/muscle-gain guidance ya 3-day free pass ke baare mein kuch bhi pooch lo!
         </div>
       </div>
 
-      <!-- Quick Questions -->
-      <div class="px-3 pb-2 flex gap-1.5 overflow-x-auto">
-        <button onclick="quickAsk('Gym timings kya hain?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Timings?</button>
-        <button onclick="quickAsk('Monthly fees kitni hai?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Fees & Plans?</button>
-        <button onclick="quickAsk('Free trial kaise milega?')" class="whitespace-nowrap text-[11px] bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-2.5 py-1 rounded-full">Free Trial?</button>
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-white border-t border-black/[0.06] flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendGymQuestion('Monthly aur 3-month fees kitni hai?')" class="m3-btn whitespace-nowrap text-[11px] bg-m3BlueSoft text-m3Blue font-semibold px-3 py-1.5 rounded-full">Fees & Plans?</button>
+        <button type="button" onclick="sendGymQuestion('Fat loss ke liye veg diet aur workout tip do')" class="m3-btn whitespace-nowrap text-[11px] bg-m3MintSoft text-m3Mint font-semibold px-3 py-1.5 rounded-full">Fat Loss Tip?</button>
+        <button type="button" onclick="sendGymQuestion('Gym timings aur 3-day free trial kaise milega?')" class="m3-btn whitespace-nowrap text-[11px] bg-m3Bg text-m3Ink font-semibold px-3 py-1.5 rounded-full">Free Trial?</button>
       </div>
 
-      <form id="chatForm" class="p-3 border-t border-zinc-800 flex gap-2">
-        <input id="chatInput" type="text" placeholder="Apna sawal likhein..."
-          class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs outline-none focus:border-emerald-400" />
-        <button type="submit" class="bg-emerald-400 text-black font-bold text-xs px-3.5 py-2 rounded-xl hover:bg-emerald-300">
+      <form id="gymChatForm" class="p-2.5 bg-white border-t border-black/[0.06] flex items-center gap-2">
+        <input id="gymChatInput" type="text" placeholder="Ask about fees, diet, timings..."
+          class="flex-1 bg-m3Bg rounded-full px-4 py-2.5 text-xs text-m3Ink placeholder:text-m3Sub/70 outline-none focus:ring-2 focus:ring-m3Blue/25" />
+        <button id="gymSendBtn" type="submit" class="m3-btn bg-m3Blue hover:bg-blue-700 text-white font-semibold text-xs px-4 py-2.5 rounded-full">
           Send
         </button>
       </form>
     </div>
 
-    <!-- Floating Toggle Button -->
-    <button onclick="toggleChat()"
-      class="ml-auto flex items-center gap-2 bg-emerald-400 text-black font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg hover:bg-emerald-300 transition">
-      <span>💬</span> Ask AI Coach
+    <button type="button" onclick="toggleGymChat()"
+      class="m3-btn gemini-fab ml-auto flex items-center gap-2 text-white font-display font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full">
+      <span class="text-base leading-none">✦</span>
+      Ask AI Coach
     </button>
   </div>
 
-  <!-- JAVASCRIPT: WHATSAPP + BMI + AI WIDGET -->
+  <!-- JAVASCRIPT -->
   <script>
-    // APNA WHATSAPP NUMBER YAHAN DAALO (91 + 10-digit number)
     const gymPhone = "917781897778";
-    let recommendedGoal = "Fat Loss";
+    const sheetURL = ""; // Optional: Add Google Sheet /exec link when selling to a gym client
+    let selectedBatch = "Morning (5 AM – 10 AM)";
+    let calcGoal = "Fat Loss";
 
-    // 1. WhatsApp Lead Form
-    document.getElementById("leadForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("userName").value.trim();
-      const goal = document.getElementById("userGoal").value;
-      const message = `Hi N Square Fitness! Mera naam ${name} hai. Mujhe 3-Day Free Trial book karna hai. Mera goal: ${goal}.`;
-      window.open(`https://wa.me/${gymPhone}?text=${encodeURIComponent(message)}`, "_blank");
-    });
-
-    // 2. BMI Calculator Logic
-    function calculateBMI() {
-      const h = parseFloat(document.getElementById("heightInput").value);
-      const w = parseFloat(document.getElementById("weightInput").value);
-      if (!h || !w || h <= 0 || w <= 0) {
-        alert("Please sahi height (cm) aur weight (kg) daalein.");
-        return;
-      }
-      const heightM = h / 100;
-      const bmi = (w / (heightM * heightM)).toFixed(1);
-      let category = "";
-      let advice = "";
-
-      if (bmi < 18.5) {
-        category = "Underweight";
-        recommendedGoal = "Muscle Gain";
-        advice = "Recommended: Strength Training + High-Protein Muscle Gain Plan.";
-      } else if (bmi < 25) {
-        category = "Healthy Fit";
-        recommendedGoal = "General Fitness";
-        advice = "Recommended: Strength + Stamina Maintenance Plan.";
-      } else {
-        category = "Overweight";
-        recommendedGoal = "Fat Loss";
-        advice = "Recommended: HIIT Cardio + Calorie-Deficit Fat Loss Plan.";
-      }
-
-      document.getElementById("bmiScore").textContent = bmi;
-      document.getElementById("bmiCategory").textContent = category;
-      document.getElementById("bmiAdvice").textContent = advice;
-      document.getElementById("bmiResult").classList.remove("hidden");
+    // 1. BMI + Daily Protein & Calorie Calculator
+    function setCalcGoal(goalName, btn) {
+      calcGoal = goalName;
+      document.querySelectorAll(".calc-goal-btn").forEach(b => {
+        b.className = "calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full";
+      });
+      btn.className = "calc-goal-btn m3-btn bg-m3Ink text-white text-xs font-bold py-3 rounded-full";
+      calculateMetrics();
     }
 
-    function applyRecommendedGoal() {
-      document.getElementById("userGoal").value = recommendedGoal;
+    function calculateMetrics() {
+      const h = parseFloat(document.getElementById("bmiHeight").value);
+      const w = parseFloat(document.getElementById("bmiWeight").value);
+      if (!h || !w || h < 100 || w < 25) return;
+
+      const hm = h / 100;
+      const bmi = (w / (hm * hm)).toFixed(1);
+      document.getElementById("bmiScoreText").textContent = bmi;
+
+      const badge = document.getElementById("bmiStatusBadge");
+      const advice = document.getElementById("bmiAdvice");
+      const marker = document.getElementById("bmiMarker");
+
+      // Clamp marker position between 6% and 94%
+      const pct = Math.min(94, Math.max(6, ((bmi - 15) / 20) * 100));
+      marker.style.left = pct + "%";
+
+      let statusText = "Healthy Range";
+      let badgeClasses = "bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-2 rounded-full";
+      if (bmi < 18.5) {
+        statusText = "Underweight";
+        badgeClasses = "bg-m3BlueSoft text-m3Blue text-xs font-bold px-4 py-2 rounded-full";
+      } else if (bmi >= 25 && bmi < 30) {
+        statusText = "Overweight";
+        badgeClasses = "bg-m3AmberSoft text-m3AmberText text-xs font-bold px-4 py-2 rounded-full";
+      } else if (bmi >= 30) {
+        statusText = "High BMI";
+        badgeClasses = "bg-rose-100 text-rose-700 text-xs font-bold px-4 py-2 rounded-full";
+      }
+      badge.textContent = statusText;
+      badge.className = badgeClasses;
+
+      // Practical daily protein & calorie estimates
+      let proteinMult = 1.6;
+      let calOffset = -350;
+      if (calcGoal === "Muscle Gain") {
+        proteinMult = 1.8;
+        calOffset = 300;
+        advice.textContent = "Recommended: 4–5 days progressive overload strength training + surplus high-protein Indian meals (paneer, eggs, soya, dal, whey).";
+      } else if (calcGoal === "General Fitness") {
+        proteinMult = 1.4;
+        calOffset = 0;
+        advice.textContent = "Recommended: 3–4 days balanced strength + cardio sessions to boost energy, posture, and long-term stamina.";
+      } else {
+        advice.textContent = "Recommended: 45 mins strength training + 15 mins incline walk in a mild calorie deficit to burn fat while keeping muscle.";
+      }
+
+      const estMaintenance = Math.round(w * 30);
+      const targetCals = Math.max(1400, estMaintenance + calOffset);
+      const targetProtein = Math.round(w * proteinMult);
+
+      document.getElementById("proteinText").textContent = `${targetProtein} g / day`;
+      document.getElementById("calorieText").textContent = `${targetCals.toLocaleString("en-IN")} kcal`;
+    }
+
+    function applyGoalToTrial() {
+      const sel = document.getElementById("userGoal");
+      if (sel) sel.value = calcGoal;
       document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
     }
 
-    // 3. AI Chat Widget Logic (Week 2 mein real Gemini API se connect hoga)
-    function toggleChat() {
-      document.getElementById("aiChatBox").classList.toggle("hidden");
+    calculateMetrics();
+
+    // 2. Plan & Batch Pickers
+    function choosePlan(planLabel) {
+      document.getElementById("selectedPlanInput").value = planLabel;
+      if (planLabel.includes("Personal")) {
+        document.getElementById("userGoal").value = "1-on-1 Personal Coaching";
+      }
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
     }
 
-    function addMessage(text, isUser) {
-      const box = document.getElementById("chatMessages");
+    function selectBatch(btn, batchText) {
+      selectedBatch = batchText;
+      document.querySelectorAll(".batch-btn").forEach(b => {
+        b.className = "batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full";
+      });
+      btn.className = "batch-btn m3-btn bg-m3Ink text-white text-xs sm:text-sm font-semibold py-3 rounded-full";
+    }
+
+    // 3. WhatsApp Free Trial Submission
+    document.getElementById("gymTrialForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const goal = document.getElementById("userGoal").value;
+      const plan = document.getElementById("selectedPlanInput").value;
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      if (sheetURL) {
+        const leadData = new URLSearchParams({ name, date: new Date().toISOString().split("T")[0], slot: selectedBatch, concern: `${goal} (${plan})` });
+        fetch(`${sheetURL}?${leadData.toString()}`, { mode: "no-cors" });
+      }
+
+      submitBtn.textContent = "Pass Ready • Opening WhatsApp...";
+      const msg = `Hi N Square Fitness Studio! Mera naam ${name} hai. Mujhe 3-Day Free Trial Pass chahiye:\n• Goal: ${goal}\n• Preferred Batch: ${selectedBatch}\n• Plan Interest: ${plan}`;
+      window.open(`https://wa.me/${gymPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      setTimeout(() => {
+        submitBtn.textContent = "Get Instant 3-Day Pass on WhatsApp →";
+        document.getElementById("gymTrialForm").reset();
+      }, 2500);
+    });
+
+    // 4. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 5. Real Gemini AI Fitness Coach Widget
+    function toggleGymChat() {
+      const box = document.getElementById("gymAiBox");
+      const isClosed = box.classList.contains("chat-closed");
+      box.classList.toggle("chat-closed", !isClosed);
+      box.classList.toggle("chat-open", isClosed);
+    }
+
+    function appendGymMsg(text, isUser) {
+      const box = document.getElementById("gymChatMessages");
       const div = document.createElement("div");
       div.className = isUser
-        ? "bg-emerald-400 text-black font-medium p-3 rounded-xl rounded-tr-none ml-8"
-        : "bg-zinc-800 text-zinc-200 p-3 rounded-xl rounded-tl-none mr-6";
+        ? "bg-m3Blue text-white px-3.5 py-2.5 rounded-2xl rounded-tr-md ml-auto max-w-[85%] leading-relaxed"
+        : "bg-white border border-black/[0.06] text-m3Ink px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed shadow-xs";
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
+      return div;
     }
 
-    function getBotReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes("time") || text.includes("timing") || text.includes("kab")) {
-        return "N Square Fitness subah 5:00 AM se raat 11:00 PM tak khula rehta hai (Sunday half-day).";
+    async function sendGymQuestion(questionText) {
+      const text = questionText.trim();
+      if (!text) return;
+
+      const sendBtn = document.getElementById("gymSendBtn");
+      appendGymMsg(text, true);
+      const loadingBubble = appendGymMsg("Typing...", false);
+      sendBtn.disabled = true;
+      sendBtn.textContent = "...";
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        loadingBubble.textContent = res.ok
+          ? data.reply
+          : (data.error || "Abhi AI server connect nahi hua. Neeche 3-Day Free Pass form se WhatsApp par baat karein!");
+      } catch (err) {
+        loadingBubble.textContent = "AI live Vercel link par chalega — ya aap neeche 3-Day Free Pass form use kar sakte hain!";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+        const box = document.getElementById("gymChatMessages");
+        box.scrollTop = box.scrollHeight;
       }
-      if (text.includes("fee") || text.includes("price") || text.includes("plan") || text.includes("kitna")) {
-        return "Starter plan ₹1,499/month se shuru hai, 3-month transformation pack ₹3,999 aur Personal Training ₹6,999/month hai.";
-      }
-      if (text.includes("trial") || text.includes("free") || text.includes("join")) {
-        return "Aapko 3-Day Free Trial bilkul free milega! Page par 'Book Free Trial' form bhariye aur instant WhatsApp pass paiye.";
-      }
-      return "Aapke sawal ke liye thank you! Exact guidance ke liye neeche Free Trial form bhar dein — hamare head trainer WhatsApp par connect karenge.";
     }
 
-    function quickAsk(question) {
-      addMessage(question, true);
-      setTimeout(() => addMessage(getBotReply(question), false), 350);
-    }
-
-    document.getElementById("chatForm").addEventListener("submit", function (e) {
+    document.getElementById("gymChatForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const input = document.getElementById("chatInput");
+      const input = document.getElementById("gymChatInput");
       const q = input.value.trim();
       if (!q) return;
-      addMessage(q, true);
       input.value = "";
-      setTimeout(() => addMessage(getBotReply(q), false), 350);
+      sendGymQuestion(q);
     });
   </script>
-
 </body>
 </html>
